@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NoteSpace</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <aside>
+        <h1>◈ NoteSpace</h1>
+        <p>Your thoughts, organized.</p><button id="new">＋ New note</button>
+        <nav id="nav"></nav>
+        <div class="bottom"><button id="theme">◐ Toggle theme</button><button id="export">↓ Export notes</button><button
+                id="import">↑ Import notes</button><input type="file" id="file" accept=".json" hidden></div>
+    </aside>
+    <main>
+        <header>
+            <div><small>YOUR PERSONAL WORKSPACE</small>
+                <h1>My notes</h1>
+                <p>Make space for your next great idea.</p>
+            </div><span id="date"></span>
+        </header>
+        <section id="stats" class="stats"></section>
+        <section class="toolbar"><input id="search" type="search" placeholder="Search your notes…"
+                aria-label="Search notes"><select id="sort" aria-label="Sort notes">
+                <option value="recent">Recently updated</option>
+                <option value="old">Oldest first</option>
+                <option value="title">Title A–Z</option>
+            </select></section>
+        <h2 id="heading">All notes</h2>
+        <section id="notes" class="notes"></section>
+    </main>
+    <dialog id="editor">
+        <form id="form">
+            <h2 id="editorTitle">New note</h2><label>Title<input id="title" required maxlength="120"
+                    placeholder="Give your note a title"></label><label>Category<select id="category">
+                    <option>Personal</option>
+                    <option>Work</option>
+                    <option>Study</option>
+                    <option>Ideas</option>
+                </select></label><label>Content<textarea id="content" rows="9"
+                    placeholder="Write your thoughts…"></textarea></label>
+            <div class="actions"><button type="button" id="cancel" class="secondary">Cancel</button><button>Save
+                    note</button></div>
+        </form>
+    </dialog>
+    <dialog id="confirm">
+        <h2>Delete this note?</h2>
+        <p>This action cannot be undone.</p>
+        <div class="actions"><button id="keep" class="secondary">Cancel</button><button id="remove">Delete note</button>
+        </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+</body>
+
+</html>
